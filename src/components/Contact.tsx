@@ -25,6 +25,10 @@ const Contact = () => {
     e.preventDefault();
     setIsSubmitting(true);
 
+    const whatsappMessage = `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`;
+    const whatsappUrl = `https://wa.me/919323469824?text=${encodeURIComponent(whatsappMessage)}`;
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+
     try {
       const serviceId = 'service_2yobiqo';
       const templateId = 'template_m5itn1t';
@@ -41,7 +45,7 @@ const Contact = () => {
 
       toast({
         title: "Success!",
-        description: "Your message has been sent successfully!",
+        description: "Your email was sent. WhatsApp is open with your message ready—tap Send there.",
       });
 
       setFormData({
@@ -53,7 +57,7 @@ const Contact = () => {
       console.error('EmailJS error:', error);
       toast({
         title: "Error",
-        description: "Failed to send message. Please try again.",
+        description: "WhatsApp is open with your message ready, but your email could not be sent. Please try again.",
         variant: "destructive",
       });
     } finally {
