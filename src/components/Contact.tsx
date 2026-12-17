@@ -21,13 +21,16 @@ const Contact = () => {
     }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const submitter = (e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
+    if (submitter?.value !== 'email') {
+      const whatsappMessage = `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`;
+      const whatsappUrl = `https://wa.me/919323469824?text=${encodeURIComponent(whatsappMessage)}`;
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      return;
+    }
     setIsSubmitting(true);
-
-    const whatsappMessage = `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`;
-    const whatsappUrl = `https://wa.me/919323469824?text=${encodeURIComponent(whatsappMessage)}`;
-    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
 
     try {
       const serviceId = 'service_2yobiqo';
@@ -45,7 +48,7 @@ const Contact = () => {
 
       toast({
         title: "Success!",
-        description: "Your email was sent. WhatsApp is open with your message ready—tap Send there.",
+        description: "Your email was sent successfully.",
       });
 
       setFormData({
@@ -57,7 +60,7 @@ const Contact = () => {
       console.error('EmailJS error:', error);
       toast({
         title: "Error",
-        description: "WhatsApp is open with your message ready, but your email could not be sent. Please try again.",
+        description: "Your email could not be sent. Please try again or use Send Message to contact us on WhatsApp.",
         variant: "destructive",
       });
     } finally {
@@ -126,9 +129,16 @@ const Contact = () => {
                 <textarea id="message" name="message" rows={4} required value={formData.message} onChange={handleChange} className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-portfolio-blue focus:border-transparent" />
               </div>
               
-              <Button type="submit" className="w-full bg-portfolio-blue hover:bg-portfolio-darkBlue text-white" disabled={isSubmitting}>
-                {isSubmitting ? "Sending..." : "Send Message"}
-              </Button>
+              <div className="flex flex-col gap-3">
+                <Button type="submit" name="channel" value="whatsapp" className="w-full bg-portfolio-blue hover:bg-portfolio-darkBlue text-white" disabled={isSubmitting}>
+                  Send Message
+                </Button>
+                <p className="text-sm text-gray-600">Opens WhatsApp with your message ready. Tap Send there.</p>
+                <Button type="submit" name="channel" value="email" variant="outline" className="w-full" disabled={isSubmitting}>
+                  <Mail className="mr-2 h-4 w-4" aria-hidden="true" />
+                  {isSubmitting ? "Sending Email..." : "Send Email"}
+                </Button>
+              </div>
             </form>
           </div>
         </div>
