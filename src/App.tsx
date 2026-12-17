@@ -12,6 +12,7 @@ import Shop from "./pages/Shop";
 import Contact from "./pages/Contact";
 import Press from "./pages/Press";
 import NotFound from "./pages/NotFound";
+import InvitationPopup from "./components/InvitationPopup";
 
 // Create a client outside of the component
 const queryClient = new QueryClient();
@@ -22,6 +23,7 @@ const App = () => (
       <TooltipProvider>
         <Toaster />
         <Sonner />
+        <InvitationPopup />
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<Index />} />
