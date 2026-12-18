@@ -7,6 +7,12 @@ import { cn } from "@/lib/utils";
 const invitationAlt =
   "Invitation to More Fossils on My Sandwich, an exhibition of paintings and marble-inlay works by Vaishali Narkar and Sanjeev Khandekar. Preview Friday, 18 December 2026 from 6 pm. On view 19 to 24 December 2026, 11 am to 7 pm, at Main Art Gallery, Bikaner House, Pandara Road, near India Gate, New Delhi.";
 
+// The external domain is hosted on Netlify, which cannot serve Lovable asset paths.
+const invitationUrl = new URL(
+  invitationAsset.url,
+  "https://vaishali-sanjeev-art-space.lovable.app",
+).href;
+
 const InvitationPopup = () => {
   const [imageLoaded, setImageLoaded] = useState(false);
 
@@ -31,7 +37,7 @@ const InvitationPopup = () => {
                 />
               )}
               <img
-                src={invitationAsset.url}
+                src={invitationUrl}
                 alt={invitationAlt}
                 width={938}
                 height={1280}
